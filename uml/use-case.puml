@@ -1,0 +1,18 @@
+@startuml
+title Диаграмма прецедентов
+left to right direction
+skinparam shadowing false
+actor "Заведующий\nкафедрой" as Head
+actor "Научный\nсотрудник" as Researcher
+rectangle "Университетская информационная система" {
+  usecase "Просмотреть сведения\nоб университете" as UC1
+  usecase "Зарегистрировать\nнаучного сотрудника" as UC2
+  usecase "Добавить участие\nв проекте" as UC3
+  usecase "Назначить курс\nпреподавателю" as UC4
+}
+Head -- UC1
+Head -- UC2
+Head -- UC4
+Researcher -- UC1
+Researcher -- UC3
+@enduml

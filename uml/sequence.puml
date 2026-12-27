@@ -1,0 +1,36 @@
+@startuml
+title Добавление участия в проекте — диаграмма последовательностей
+skinparam shadowing false
+hide footbox
+autonumber
+actor "Научный сотрудник" as User
+participant "Main" as UI
+participant "university : University" as U
+participant "employee : ResearchAssociate" as R
+
+User -> UI : main(args)
+activate UI
+note over UI : Фрагмент работы после выбора пункта 3
+UI -> UI : recordParticipation(input, university)
+activate UI
+UI -> U : recordParticipation(id, projectName, hours)
+activate U
+U -> U : findEmployee(id)
+U --> U : employee
+U -> U : findProject(projectName)
+U --> U : project
+U -> R : participate(project, hours)
+activate R
+create participant "participation : Participation" as P
+R -> P : Participation(project, hours)
+P --> R : participation
+R --> U : participation
+deactivate R
+U --> UI : participation
+deactivate U
+UI -> P : toString()
+P --> UI : строка с названием проекта и часами
+UI --> User : Участие добавлено
+deactivate UI
+deactivate UI
+@enduml
